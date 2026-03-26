@@ -1,7 +1,7 @@
 "use strict";
 
 const { IPV6_REGEX, getRootDomain } = require("../utils.js");
-const { isNonRoutableHost } = require("../background.js");
+const { buildAcceptLanguage, isNonRoutableHost } = require("../background.js");
 
 describe("IPV6_REGEX — all-zeros compressed address (::)", () => {
   test('matches "::" (bare unspecified address)', () => {
@@ -66,5 +66,11 @@ describe("isNonRoutableHost — unspecified IPv6 address (::)", () => {
 
   test('isNonRoutableHost("2001:db8::1") returns false (globally routable)', () => {
     expect(isNonRoutableHost("2001:db8::1")).toBe(false);
+  });
+});
+
+describe("buildAcceptLanguage — IPv6 fallback", () => {
+  test('buildAcceptLanguage("[::1]") returns the default language', () => {
+    expect(buildAcceptLanguage("[::1]")).toBe("en-US,en;q=0.9");
   });
 });
